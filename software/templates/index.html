@@ -271,157 +271,147 @@ AEROSCOPE-256</textarea>
     let ledD1Light = null, ledD2Light = null;
     let liveVx = 1.65, liveVy = 1.65;
 
-    // ==================== 3D PERFBOARD BUILDER (100% Jumper Wires!) ====================
+    // ==================== 3D STANDALONE PERFBOARD (Driven 100% by ngspice-verified perfboard_netlist.json!) ====================
     function build3DPerfboard() {
-      const PW = 76.0, PH = 60.0, PITCH = 2.54;
-      function pPos(col, row, z) {
-        return new THREE.Vector3((col - 14.5) * PITCH, z, (row - 11.5) * PITCH);
-      }
-
-      // Phenolic / FR4 green perfboard slab
-      const slab = new THREE.Mesh(
-        new THREE.BoxGeometry(PW, 1.6, PH),
-        new THREE.MeshStandardMaterial({ color: 0x1b5e36, roughness: 0.65 })
-      );
-      slab.position.set(0, -0.8, 0);
-      perfGroup.add(slab);
-
-      // Instanced copper pad rings on bottom & top
-      const padGeo = new THREE.CylinderGeometry(0.72, 0.72, 1.68, 10);
-      const padMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.65, roughness: 0.35 });
-      const inst = new THREE.InstancedMesh(padGeo, padMat, 28 * 22);
-      const dummy = new THREE.Object3D();
-      let idx = 0;
-      for (let c = 1; c <= 28; c++) {
-        for (let r = 1; r <= 22; r++) {
-          dummy.position.copy(pPos(c, r, -0.8));
-          dummy.updateMatrix();
-          inst.setMatrixAt(idx++, dummy.matrix);
+      fetch("/static/model/perfboard_netlist.json").then(r => r.json()).then(net => {
+        const PITCH = 2.54;
+        const PW = (net.cols + 1) * PITCH, PH = (net.rows + 1) * PITCH;
+        function pPos(col, row, z) {
+          return new THREE.Vector3((col - (net.cols + 1) / 2) * PITCH, z, (row - (net.rows + 1) / 2) * PITCH);
         }
-      }
-      perfGroup.add(inst);
 
-      // Bottom-mounted J1 2x20 female header (pointing DOWN to RPi 4!)
-      const j1Body = new THREE.Mesh(
-        new THREE.BoxGeometry(20 * PITCH + 0.8, 8.5, 2 * PITCH + 0.6),
-        new THREE.MeshStandardMaterial({ color: 0x1a1e26, roughness: 0.5 })
-      );
-      j1Body.position.copy(pPos(12.5, 2.5, -5.85));
-      perfGroup.add(j1Body);
-
-      // Helper: realistic 5-band 3D resistor on perfboard
-      function addPerfRes(c1, r1, c2, r2, kind, ref, desc) {
-        const g = new THREE.Group();
-        const a = pPos(c1, r1, 2.1), b = pPos(c2, r2, 2.1);
-        const mid = new THREE.Vector3().addVectors(a, b).multiplyScalar(0.5);
-        const dir = new THREE.Vector3().subVectors(b, a);
-        const is20k = kind === "20k", is330 = kind === "330";
-        const bodyLen = is20k ? 5.6 : 3.2;
-        const bodyRad = is20k ? 1.1 : 0.8;
-        const bodyCol = is330 ? 0xd8b47c : 0x1f75d1;
-        const body = new THREE.Mesh(
-          new THREE.CylinderGeometry(bodyRad, bodyRad, bodyLen, 14),
-          new THREE.MeshStandardMaterial({ color: bodyCol, roughness: 0.35 })
+        // Standalone 7x9 cm green perfboard slab (NO HAT header!)
+        const slab = new THREE.Mesh(
+          new THREE.BoxGeometry(PW, 1.6, PH),
+          new THREE.MeshStandardMaterial({ color: 0x195732, roughness: 0.62 })
         );
-        g.add(body);
-        const bands = is20k
-          ? [0xdc2626, 0x111111, 0x111111, 0xdc2626, 0x7b3f00]
-          : is330 ? [0xf97316, 0xf97316, 0x7b3f00, 0xeab308]
-          : [0x7b3f00, 0x111111, 0x111111, 0xdc2626, 0x7b3f00];
-        bands.forEach((col, i) => {
-          const ring = new THREE.Mesh(
-            new THREE.CylinderGeometry(bodyRad + 0.04, bodyRad + 0.04, bodyLen * 0.09, 14),
-            new THREE.MeshStandardMaterial({ color: col, roughness: 0.3 })
-          );
-          ring.position.y = (-0.34 + (i / (bands.length - 1)) * 0.68) * bodyLen;
-          g.add(ring);
-        });
-        g.position.copy(mid);
-        g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
-        perfGroup.add(g);
-        // Silver wire leads down into holes
+        slab.position.set(0, -0.8, 0);
+        perfGroup.add(slab);
+
+        // Copper pad rings
+        const padGeo = new THREE.CylinderGeometry(0.72, 0.72, 1.68, 10);
+        const padMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.65, roughness: 0.35 });
+        const inst = new THREE.InstancedMesh(padGeo, padMat, net.cols * net.rows);
+        const dummy = new THREE.Object3D();
+        let idx = 0;
+        for (let c = 1; c <= net.cols; c++) {
+          for (let r = 1; r <= net.rows; r++) {
+            dummy.position.copy(pPos(c, r, -0.8));
+            dummy.updateMatrix();
+            inst.setMatrixAt(idx++, dummy.matrix);
+          }
+        }
+        perfGroup.add(inst);
+
+        // Separate Raspberry Pi 4 40-pin GPIO block sitting BESIDE the perfboard on the desk!
+        const rpiZ = -PH / 2 - 14.0;
+        const rpiBase = new THREE.Mesh(
+          new THREE.BoxGeometry(58, 2.0, 12),
+          new THREE.MeshStandardMaterial({ color: 0x0f5132, roughness: 0.55 })
+        );
+        rpiBase.position.set(-4, -1.0, rpiZ);
+        perfGroup.add(rpiBase);
+        const rpiHdr = new THREE.Mesh(
+          new THREE.BoxGeometry(51.5, 2.5, 5.2),
+          new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.45 })
+        );
+        rpiHdr.position.set(-4, 1.2, rpiZ);
+        perfGroup.add(rpiHdr);
+
+        function rpiPinPos(physPin) {
+          const col = Math.floor((physPin - 1) / 2); // 0..19
+          const isEven = (physPin % 2 === 0);
+          return new THREE.Vector3(-4 - 9.5 * PITCH + col * PITCH, 4.2, rpiZ + (isEven ? -1.27 : 1.27));
+        }
+
+        // Gold male pins on the desk RPi 4 block
+        const pinMat = new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.85, roughness: 0.25 });
+        for (let p = 1; p <= 40; p++) {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(0.6, 6.0, 0.6), pinMat);
+          const pos = rpiPinPos(p);
+          m.position.set(pos.x, 3.0, pos.z);
+          perfGroup.add(m);
+        }
+
+        // 32 real 5-band color-coded 1% metal film resistors from verified netlist
         const leadMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.8, roughness: 0.25 });
-        [a, b].forEach(pt => {
-          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 2.4, 8), leadMat);
-          leg.position.set(pt.x, 1.0, pt.z);
-          perfGroup.add(leg);
+        net.resistors.forEach(res => {
+          const g = new THREE.Group();
+          const a = pPos(res.c1, res.r1, 2.1), b = pPos(res.c2, res.r2, 2.1);
+          const mid = new THREE.Vector3().addVectors(a, b).multiplyScalar(0.5);
+          const dir = new THREE.Vector3().subVectors(b, a);
+          const is20k = res.kind === "20k";
+          const bodyLen = is20k ? 5.6 : 3.2, bodyRad = is20k ? 1.1 : 0.8;
+          g.add(new THREE.Mesh(
+            new THREE.CylinderGeometry(bodyRad, bodyRad, bodyLen, 14),
+            new THREE.MeshStandardMaterial({ color: 0x1f75d1, roughness: 0.35 })
+          ));
+          const bands = is20k
+            ? [0xdc2626, 0x111111, 0x111111, 0xdc2626, 0x7b3f00]
+            : [0x7b3f00, 0x111111, 0x111111, 0xdc2626, 0x7b3f00];
+          bands.forEach((col, i) => {
+            const ring = new THREE.Mesh(
+              new THREE.CylinderGeometry(bodyRad + 0.04, bodyRad + 0.04, bodyLen * 0.09, 14),
+              new THREE.MeshStandardMaterial({ color: col, roughness: 0.3 })
+            );
+            ring.position.y = (-0.34 + (i / 4) * 0.68) * bodyLen;
+            g.add(ring);
+          });
+          g.position.copy(mid);
+          g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+          perfGroup.add(g);
+          [a, b].forEach(pt => {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 2.4, 8), leadMat);
+            leg.position.set(pt.x, 1.0, pt.z);
+            perfGroup.add(leg);
+          });
         });
-      }
 
-      // Helper: realistic curved 3D insulated jumper wire!
-      function addJumper(c1, r1, c2, r2, colorHex, archHeight, onBottom = false) {
-        const z0 = onBottom ? -1.8 : 0.3;
-        const p1 = pPos(c1, r1, z0);
-        const p2 = pPos(c2, r2, z0);
-        const pm = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
-        pm.y = onBottom ? (-2.2 - archHeight) : (1.5 + archHeight);
-        const curve = new THREE.QuadraticBezierCurve3(p1, pm, p2);
-        const tube = new THREE.Mesh(
-          new THREE.TubeGeometry(curve, 18, 0.38, 8, false),
-          new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.45 })
-        );
-        perfGroup.add(tube);
-      }
+        // All 57 Ngspice-verified bottom insulated jumpers
+        net.jumpers.forEach(j => {
+          const p1 = pPos(j.c1, j.r1, -1.8), p2 = pPos(j.c2, j.r2, -1.8);
+          const pm = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+          pm.y = -2.5;
+          const curve = new THREE.QuadraticBezierCurve3(p1, pm, p2);
+          perfGroup.add(new THREE.Mesh(
+            new THREE.TubeGeometry(curve, 12, 0.36, 8, false),
+            new THREE.MeshStandardMaterial({ color: j.color_hex, roughness: 0.45 })
+          ));
+        });
 
-      // X-DAC & Y-DAC 20k vertical + 10k horizontal resistors
-      const xCols = [2, 4, 6, 8, 10, 12, 14, 16, 18];
-      xCols.forEach((c, i) => {
-        addPerfRes(c, 6, c, 9, "20k", i === 0 ? "RX_T" : `RX_2R${i-1}`, "X-DAC 20k 1%");
-        addPerfRes(c, 14, c, 17, "20k", i === 0 ? "RY_T" : `RY_2R${i-1}`, "Y-DAC 20k 1%");
+        // All 17 Ngspice-verified Disi-Erkek jumper wires flying from perfboard holes -> RPi 4 GPIO pins!
+        const dupontMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 });
+        net.rpi_wires.forEach((w, i) => {
+          const pBoard = pPos(w.c, w.r, 0.4);
+          const pRpi = rpiPinPos(w.phys_pin);
+          // Black female Dupont housing on the RPi pin
+          const housing = new THREE.Mesh(new THREE.BoxGeometry(2.1, 6.5, 2.1), dupontMat);
+          housing.position.set(pRpi.x, 5.2, pRpi.z);
+          perfGroup.add(housing);
+          // Curved jumper wire arching cleanly from perfboard hole to RPi Dupont connector
+          const pm = new THREE.Vector3().addVectors(pBoard, pRpi).multiplyScalar(0.5);
+          pm.y = 11.0 + (i % 5) * 1.4;
+          const curve = new THREE.QuadraticBezierCurve3(pBoard, pm, new THREE.Vector3(pRpi.x, 8.2, pRpi.z));
+          perfGroup.add(new THREE.Mesh(
+            new THREE.TubeGeometry(curve, 22, 0.42, 8, false),
+            new THREE.MeshStandardMaterial({ color: w.color_hex, roughness: 0.45 })
+          ));
+        });
+
+        // 4 gold probe pins + CH1 (Yellow) & CH2 (Blue) hook probes
+        net.probes.forEach(p => {
+          const pos = pPos(p.c, p.r, 3.0);
+          const pin = new THREE.Mesh(new THREE.BoxGeometry(0.65, 6.0, 0.65), pinMat);
+          pin.position.copy(pos);
+          perfGroup.add(pin);
+        });
+        const pCh1 = pPos(23, 7, 0);
+        const pCh2 = pPos(23, 15, 0);
+        const pr1 = createOscilloscopeProbe(pCh1.x + BOARD_W / 2, pCh1.z + BOARD_H / 2, 0xfacc15, "CH1_PROB (X)");
+        const pr2 = createOscilloscopeProbe(pCh2.x + BOARD_W / 2, pCh2.z + BOARD_H / 2, 0x38bdf8, "CH2_PROB (Y)");
+        perfGroup.add(pr1);
+        perfGroup.add(pr2);
       });
-      for (let i = 0; i < 7; i++) {
-        addPerfRes(xCols[i + 1], i % 2 === 0 ? 10 : 11, xCols[i + 2], i % 2 === 0 ? 10 : 11, "10k", `RX_R${i}`, "X-DAC 10k 1%");
-        addPerfRes(xCols[i + 1], i % 2 === 0 ? 18 : 19, xCols[i + 2], i % 2 === 0 ? 18 : 19, "10k", `RY_R${i}`, "Y-DAC 10k 1%");
-      }
-      addPerfRes(20, 20, 22, 20, "330", "RL1", "330R");
-      addPerfRes(24, 20, 26, 20, "330", "RL2", "330R");
-
-      // Tactile buttons SW1, SW2, SW3 & LEDs D1, D2
-      [5, 10, 15].forEach(c => {
-        const sw = new THREE.Mesh(new THREE.BoxGeometry(6, 3.6, 6), new THREE.MeshStandardMaterial({ color: 0x334155 }));
-        sw.position.copy(pPos(c, 21, 1.8));
-        perfGroup.add(sw);
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 1.6, 14), new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }));
-        cap.position.copy(pPos(c, 21, 4.2));
-        perfGroup.add(cap);
-      });
-      [[21, 0xef4444], [25, 0x3b82f6]].forEach(([c, col]) => {
-        const led = new THREE.Mesh(new THREE.SphereGeometry(1.6, 14, 14), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.6 }));
-        led.position.copy(pPos(c, 21, 3.5));
-        perfGroup.add(led);
-      });
-
-      // CH1 & CH2 probe headers + yellow/blue hook probes
-      const pHdrMat = new THREE.MeshStandardMaterial({ color: 0x1e293b });
-      [9, 17].forEach(r0 => {
-        const b = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.5, 5.2), pHdrMat);
-        b.position.copy(pPos(24, r0 + 0.5, 1.25));
-        perfGroup.add(b);
-      });
-      const pr1 = createOscilloscopeProbe(60.5, 25.0, 0xfacc15, "CH1_PROB (X)");
-      const pr2 = createOscilloscopeProbe(60.5, 45.3, 0x38bdf8, "CH2_PROB (Y)");
-      perfGroup.add(pr1);
-      perfGroup.add(pr2);
-
-      // 100% JUMPER WIRES! (Arched orange X0..7, cyan Y0..7, white R-2R node jumpers, green GND jumpers)
-      const xJ1 = [[6, 3], [17, 3], [18, 3], [15, 2], [14, 2], [13, 3], [12, 3], [14, 3]];
-      xJ1.forEach(([jc, jr], i) => addJumper(jc, jr, xCols[i + 1], 6, 0xf97316, 4.5 + i * 0.45, false));
-      const yJ1 = [[18, 2], [19, 3], [20, 2], [8, 3], [8, 2], [20, 3], [21, 2], [22, 2]];
-      yJ1.forEach(([jc, jr], i) => addJumper(jc, jr, xCols[i + 1], 14, 0x38bdf8, 2.2 + i * 0.35, true));
-      // White node jumpers on bottom + Yellow/Blue output jumpers
-      addJumper(2, 9, 4, 9, 0xe2e8f0, 1.2, true);
-      addJumper(2, 17, 4, 17, 0xe2e8f0, 1.2, true);
-      for (let i = 1; i <= 8; i++) {
-        addJumper(xCols[i], 9, xCols[i], 11, 0xe2e8f0, 1.1, true);
-        addJumper(xCols[i], 17, xCols[i], 19, 0xe2e8f0, 1.1, true);
-      }
-      addJumper(18, 9, 24, 9, 0xfacc15, 2.2, false);   // X_OUT yellow jumper
-      addJumper(18, 17, 24, 17, 0x38bdf8, 2.2, false); // Y_OUT blue jumper
-      // Green GND jumpers
-      addJumper(5, 2, 2, 6, 0x22c55e, 3.0, false);
-      addJumper(2, 6, 2, 14, 0x22c55e, 2.8, false);
-      addJumper(2, 14, 24, 18, 0x22c55e, 2.4, true);
-      addJumper(24, 10, 24, 18, 0x22c55e, 2.0, true);
     }
 
     function setBoardType(kind) {
@@ -431,7 +421,7 @@ AEROSCOPE-256</textarea>
       document.getElementById("btnViewPCB").classList.toggle("active", !isPerf);
       document.getElementById("btnViewPerf").classList.toggle("active", isPerf);
       document.getElementById("boardTitle").textContent = isPerf
-        ? "3D Perfboard (7×9 cm • %100 Jumper Kablolu)"
+        ? "3D Bağımsız Perfboard (Ngspice-46 Doğrulamalı • 17 Kablo)"
         : "Gerçek KiCad 3D PCB (HAT)";
     }
 
