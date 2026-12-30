@@ -73,7 +73,21 @@ Hazır DAC entegresi, op-amp veya shift register kullanmadan, yalnızca **%1 mav
 
 ## 3. Delikli Pertinaks (Perfboard) Montaj ve Pin Tablosu
 
-### 3.1. Lehimlemeden Önce: Multimetre ile MSB Direnç Eşleştirme (5 Dakika)
+> **Hayatında ilk kez perfboard kullanacaksan:** Breadboard'dan farklı olarak perfboard'da delikler birbirine içeriden bağlı DEĞİLDİR. Elemanları **üst (yazısız) yüzden** takar, kartı ters çevirip **alt (bakır halkalı) yüzde** direnç bacaklarını yana bükerek lehimlersin. *(Tek istisna: `J1` 40-pin RPi header'ı alt yüzden takılıp üstten lehimlenir!)*
+
+### 3.1. Görsel Perfboard Haritaları (7×9 cm — Amiral Battı Koordinatlı)
+
+| Üst Yüz (Eleman Yerleştirme Haritası) | Alt Yüz (Lehim & Tel Köprü — Ayna Görüntüsü) |
+| :---: | :---: |
+| ![Perfboard Top](hardware/perfboard_top.png) | ![Perfboard Bottom](hardware/perfboard_bottom.png) |
+
+### 3.2. İlk Kez Lehimleyecekler İçin 4 Altın Kural
+1. **Bacak Bükerek Yol Yap:** İki komşu deliği dev lehim topuyla birleştirmeye çalışma — direncin uzun metal bacağını yan deliğe doğru düz büküp bakır halkaya lehimle (alt yüz haritasındaki **kalın gümüş çizgiler**).
+2. **2–3 Saniye Kuralı:** Havyayı hem bakır halkaya hem bacağa 2 sn değdir, sonra lehimi ver; parlak küçük koni gibi olmalı (mat top = soğuk lehim).
+3. **Kısadan Uzuna Sırayla:** Önce dirençler → sonra butonlar & LED'ler (`uzun bacak = +`) → en son pin header'lar ve alt yüzden `J1`!
+4. **Güç Vermeden Multimetre BİP Testi:** RPi 4'ü takmadan önce `3.3V / 5V` ile `GND` arasında kısa devre (bip) olmadığını mutlaka kontrol et!
+
+### 3.3. Lehimlemeden Önce: Multimetre ile MSB Direnç Eşleştirme (5 Dakika)
 8-bit R-2R DAC'ın üst 3 biti (**Bit 7, Bit 6, Bit 5**) çıkış geriliminin %87,5'ini belirler. Monte Carlo stres testimizde eşleştirmesiz %1 dirençlerde monotoniklik %78,8 iken, üst 3 biti multimetreyle `%0,2` civarına eşleştirince **monotoniklik %100,0** (Max DNL = `0.43 LSB`) çıkmaktadır:
 1. `10 kΩ` dirençlerden `10.00 kΩ`'a en yakın 6 tanesini **X ve Y'nin MSB (Bit 7, 6, 5)** arasına ayırın.
 2. `20 kΩ` dirençlerden `20.00 kΩ`'a en yakın 6 tanesini **X ve Y'nin Bit 7, 6, 5** bacaklarına ayırın.

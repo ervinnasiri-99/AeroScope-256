@@ -1,90 +1,66 @@
-# AeroScope-256 — Delikli Pertinaks (Perfboard) Montaj Rehberi
+# AeroScope-256 — Sıfırdan Delikli Pertinaks (Perfboard) Lehimleme Rehberi
 
-Bu rehber, büyük breadboard kullanmadan doğrudan **7×9 cm delikli pertinaks (perfboard)** üzerine sıfır entegreli çift 8-bit R-2R DAC prototipini temiz ve hatasız lehimlemenizi sağlar.
-
----
-
-## 1. Lehimlemeden Önce: Multimetre ile Direnç Eşleştirme (5 Dakika)
-
-8-bit R-2R DAC'ın en yüksek 3 biti (**Bit 7 MSB, Bit 6, Bit 5**) çıkış geriliminin %87,5'ini belirler. Standart %1 direnç paketinden multimetrenin **Ω (20k / 200k)** kademesiyle en yakın değerleri ayırın:
-
-1. `10 kΩ` dirençleri ölçün → `10.00 kΩ` değerine en yakın 6 tanesini **X ve Y'nin MSB (Bit 7, 6, 5)** arasına ayırın.
-2. `20 kΩ` dirençleri ölçün → `20.00 kΩ` değerine en yakın 6 tanesini **X ve Y'nin Bit 7, 6, 5** bacaklarına ayırın.
-3. Kalanları alt bitlere (`Bit 4 → Bit 0`) sırayla yerleştirin.
-
-> Bu 5 dakikalık seçim sayesinde %1'lik ucuz dirençlerle neredeyse **%0,2 hassasiyetli** bir DAC elde edersiniz!
+Hayatında hiç **delikli pertinaks (perfboard)** ile çalışmadıysan hiç endişelenme — bu rehber seni sıfırdan alıp tek seferde çalışan bir devreye ulaştırır!
 
 ---
 
-## 2. Tek Kanal 8-Bit R-2R Merdiven Şeması
+## 1. Perfboard Nedir? Breadboard'dan Farkı Ne?
 
-Her iki kanal (X ve Y) birebir aynı şemadır:
-
-```text
-GND ──[20k]──┬──[10k]──┬──[10k]──┬──[10k]──┬──[10k]──┬──[10k]──┬──[10k]──┬──[10k]──┬──> ÇIKIŞ (X_OUT / Y_OUT)
-             │         │         │         │         │         │         │         │
-           [20k]     [20k]     [20k]     [20k]     [20k]     [20k]     [20k]     [20k]      ├──[100pF]── GND
-             │         │         │         │         │         │         │         │        (opsiyonel filtre)
-            b0        b1        b2        b3        b4        b5        b6        b7
-           (LSB)                                                                 (MSB)
-```
-
-- **Toplam direnç (tek kanal):** 7 adet `10 kΩ` (yatay omurga) + 9 adet `20 kΩ` (8 bit bacağı + 1 adet b0→GND sonlandırma).
-- **Çıkış gerilimi:** $V_{\text{out}} = 3.3\text{ V} \times \frac{\text{Değer}}{256}$ (`0 V` ile `3.287 V` arası).
+- **Breadboard'da** delikler içeriden birbirine metal raylarla bağlıdır; parçaları sadece takarsın.
+- **Perfboard'da (delikli pertinaks)** her delik **tek başına bağımsızdır**, yanındaki deliğe bağlı DEĞİLDİR! Bağlantıları alttaki bakır halkalara lehim ve tel/bacak bükerek sen yaparsın.
+- **İki yüzü vardır:**
+  - **Üst Yüz (Mat / Yazısız):** Tüm elemanları (direnç, buton, LED, prob pinleri) bu yüzden deliklere sokarsın. *(İstisna: `J1` 40-pin RPi header'ı alt yüzden takılır!)*
+  - **Alt Yüz (Parlak Bakır Halkalı):** Kartı ters çevirip lehimi bu yüzdeki bakır halkalara yaparsın.
 
 ---
 
-## 3. Raspberry Pi 4 Fiziksel Pin Bağlantı Tablosu
+## 2. Görsel Yerleştirme ve Lehim Haritaları (7×9 cm Perfboard)
 
-**DİKKAT:** Raspberry Pi 4'te `BCM` numarası ile **fiziksel pin numarası** farklıdır! Lehimlerken aşağıdaki **Fiziksel Pin** sütununu takip edin:
+### Üst Yüz — Eleman Yerleştirme Haritası (`A..V` × `1..28`)
+![Perfboard Ust Yuz](perfboard_top.png)
 
-### X-Ekseni (CH1) — 8-Bit
-| Bit | Ağırlık | BCM GPIO | RPi Fiziksel Pin |
-| :---: | :---: | :---: | :---: |
-| `X0` (LSB) | $1/256$ | GPIO 4 | **Pin 7** |
-| `X1` | $1/128$ | GPIO 5 | **Pin 29** |
-| `X2` | $1/64$ | GPIO 6 | **Pin 31** |
-| `X3` | $1/32$ | GPIO 7 | **Pin 26** |
-| `X4` | $1/16$ | GPIO 8 | **Pin 24** |
-| `X5` | $1/8$ | GPIO 9 | **Pin 21** |
-| `X6` | $1/4$ | GPIO 10 | **Pin 19** |
-| `X7` (MSB) | $1/2$ | GPIO 11 | **Pin 23** |
-
-### Y-Ekseni (CH2) — 8-Bit
-| Bit | Ağırlık | BCM GPIO | RPi Fiziksel Pin |
-| :---: | :---: | :---: | :---: |
-| `Y0` (LSB) | $1/256$ | GPIO 12 | **Pin 32** |
-| `Y1` | $1/128$ | GPIO 13 | **Pin 33** |
-| `Y2` | $1/64$ | GPIO 16 | **Pin 36** |
-| `Y3` | $1/32$ | GPIO 17 | **Pin 11** |
-| `Y4` | $1/16$ | GPIO 18 | **Pin 12** |
-| `Y5` | $1/8$ | GPIO 19 | **Pin 35** |
-| `Y6` | $1/4$ | GPIO 20 | **Pin 38** |
-| `Y7` (MSB) | $1/2$ | GPIO 21 | **Pin 40** |
-
-### Butonlar, LED'ler ve Şase (GND)
-| Fonksiyon | BCM GPIO | RPi Fiziksel Pin | Bağlantı |
-| :--- | :---: | :---: | :--- |
-| `SW1` (Sonraki Mod) | GPIO 22 | **Pin 15** | Butonun bir ucu Pin 15, diğer ucu `GND` |
-| `SW2` (Oynat/Duraklat) | GPIO 23 | **Pin 16** | Butonun bir ucu Pin 16, diğer ucu `GND` |
-| `SW3` (Kalibrasyon) | GPIO 24 | **Pin 18** | Butonun bir ucu Pin 18, diğer ucu `GND` |
-| `D1` (Aktif LED) | GPIO 25 | **Pin 22** | Pin 22 → `330 Ω` → LED Anot (+), Katot (−) → `GND` |
-| `D2` (Hazır LED) | GPIO 26 | **Pin 37** | Pin 37 → `330 Ω` → LED Anot (+), Katot (−) → `GND` |
-| **Ortak Şase (GND)** | — | **Pin 6, 9, 14, 20, 25, 30, 34, 39** | En az 2–3 GND pinini kalın bir bakır telle birleştirin |
+### Alt Yüz — Lehim & Tel Köprü Haritası *(Kartı ters çevirdiğindeki birebir ayna görüntüsü!)*
+![Perfboard Alt Yuz](perfboard_bottom.png)
 
 ---
 
-## 4. Evde Osiloskop Olmadan Multimetre ile Doğrulama
+## 3. İlk Kez Lehimleyecekler İçin 4 Altın Kural
 
-Okula gitmeden önce devrenin %100 çalıştığını evde bir multimetreyle test edebilirsiniz:
+1. **Bacak Bükerek Yol Yap (Lehim Yığma!):** İki yan yana deliği sadece lehim topağıyla birleştirmeye çalışma — zor tutar ve çirkin olur. Onun yerine direncin alttan çıkan uzun metal bacağını kesmeden yan deliğe doğru düz bük ve bakır halkaya lehimle! (Alt yüz haritasındaki **kalın gümüş çizgiler** bacak bükerek yapılan yerlerdir.)
+2. **Önce Isıt, Sonra Lehim Ver (2–3 Saniye Kuralı):** Havyanın ucunu aynı anda hem bakır halkaya hem eleman bacağına 2 saniye değdir, sonra lehim telini bacağa dokundur. Lehim parlak küçük bir **yanardağ konisi** gibi yayılmalı (mat top gibi duruyorsa "soğuk lehimdir", tekrar ısıt!).
+3. **Kısa'dan Uzun'a Doğru Lehimle:** Önce en alçak elemanları (dirençler) takıp lehimle, sonra butonlar, sonra LED'ler, en son uzun pin header'lar! Böylece kartı masaya ters koyduğunda elemanlar yerinden düşmez.
+4. **Gücü Vermeden Önce Multimetre BİP Testi:** Her şey bitince RPi 4'ü takmadan önce multimetreyi **kısa devre (bip/diyot)** moduna alıp `Pin 1 (3.3V)` / `Pin 2 (5V)` ile `GND` arasında bip sesi OLMADIĞINI doğrula!
 
-1. RPi 4'ü açın ve Web arayüzünden **4. Multimetre R-2R Test Modu** bölümüne gidin.
-2. Multimetreyi **DC Volt (20V)** kademesine alın; siyah probu `GND`'ye, kırmızı probu sırayla `X_OUT` ve `Y_OUT` pinlerine değdirin.
-3. Ekrandaki butonlara basıp değerleri kontrol edin:
-   - `0%` → **0.00 V** (±0.02 V)
-   - `25%` → **0.83 V** (±0.03 V)
-   - `50%` → **1.65 V** (±0.03 V)
-   - `75%` → **2.48 V** (±0.03 V)
-   - `100%` → **3.29 V** (±0.05 V)
+---
 
-Bu 5 basamak doğruysa devreniz okulda **AA TECH ADS-1022B**'ye bağlandığı an ilk denemede çalışacaktır!
+## 4. Adım Adım 7 Aşamalı Montaj
+
+1. **Multimetre ile MSB Direnç Seçimi (5 dk):** `10 kΩ` ve `20 kΩ` %1 direnç paketinden `10.00 kΩ` ve `20.00 kΩ`'a en yakın 6'şar tanesini ayır; bunları haritada `*` işaretli **`X5*, X6*, X7*` ve `Y5*, Y6*, Y7*`** yerlerine tak.
+2. **Dirençleri Tak & Lehimle:** Haritadaki koordinatlara (`F2–I2` ... `F18–I18` dikey `20 kΩ`, `J4–J6` ... `K14–K16` yatay `10 kΩ`, `T20–T22` ve `T24–T26` `330 Ω`) tak. Alt tarafta `I`–`J`–`K` ve `Q`–`R`–`S` düğümlerini **direncin kendi bacağını bükerek** birleştir!
+3. **LED'ler ve Butonlar:** `D1` ve `D2` LED'lerinin **uzun bacağı (+) Anot** `330 Ω` dirence, **kısa bacağı (−) Katot** `GND`'ye gider. `SW1/SW2/SW3` butonlarını `U` satırına yerleştir.
+4. **Prob Pinleri (`CH1 PROB`, `CH2 PROB`):** 1×40 erkek header'dan 2'şer pin kırıp `I24–J24` (CH1) ve `Q24–R24` (CH2) deliklerine üstten takıp alttan lehimle.
+5. **`J1` 2×20 Header (DİKKAT — ALT YÜZDEN!):** `J1` dişi soketi **alt yüzden (bakır halkalı taraftan)** `B3..C22` deliklerine geçirip **üst yüzden** lehimle! (Böylece RPi 4'e taktığında butonlar ve prob pinleri üstte açıkta kalır.)
+6. **Ortak Şase (Yeşil GND Hattı):** Alt yüz haritasındaki yeşil çizgi boyunca tek damarlı bakır telle tüm `GND` noktalarını birleştir.
+7. **Jumper Teller (`X0..X7` ve `Y0..Y7`):** Aşağıdaki pin tablosuna göre yalıtımlı ince jumper tellerle `J1` pinlerini direnç girişlerine lehimle.
+
+---
+
+## 5. Raspberry Pi 4 Fiziksel Pin Bağlantı Tablosu
+
+| X-Ekseni (CH1) | BCM GPIO | RPi Fiziksel Pin | Perfboard Deliği | | Y-Ekseni (CH2) | BCM GPIO | RPi Fiziksel Pin | Perfboard Deliği |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `X0` (LSB) | GPIO 4 | **Pin 7** | `F4` | | `Y0` (LSB) | GPIO 12 | **Pin 32** | `N4` |
+| `X1` | GPIO 5 | **Pin 29** | `F6` | | `Y1` | GPIO 13 | **Pin 33** | `N6` |
+| `X2` | GPIO 6 | **Pin 31** | `F8` | | `Y2` | GPIO 16 | **Pin 36** | `N8` |
+| `X3` | GPIO 7 | **Pin 26** | `F10` | | `Y3` | GPIO 17 | **Pin 11** | `N10` |
+| `X4` | GPIO 8 | **Pin 24** | `F12` | | `Y4` | GPIO 18 | **Pin 12** | `N12` |
+| `X5*` | GPIO 9 | **Pin 21** | `F14` | | `Y5*` | GPIO 19 | **Pin 35** | `N14` |
+| `X6*` | GPIO 10 | **Pin 19** | `F16` | | `Y6*` | GPIO 20 | **Pin 38** | `N16` |
+| `X7*` (MSB) | GPIO 11 | **Pin 23** | `F18` | | `Y7*` (MSB) | GPIO 21 | **Pin 40** | `N18` |
+
+---
+
+## 6. Evde Multimetre ile Doğrulama (Okula Gitmeden Önce!)
+
+Web arayüzünden **Multimetre DC Testi** butonlarına basıp `X_OUT (I24)` ve `Y_OUT (Q24)` pinlerini `GND`'ye göre DC Volt (20V) kademesinde ölçün:
+- `0%` → **0.00 V** | `25%` → **0.83 V** | `50%` → **1.65 V** | `75%` → **2.48 V** | `100%` → **3.29 V**
