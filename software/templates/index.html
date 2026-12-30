@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroScope-256 — 3D PCB & ADS-1022B Simülatörü</title>
+  <style>
+    :root {
+      --bg: #090e16;
+      --card: #111a27;
+      --border: #22324a;
+      --accent: #38f29c;
+      --accent2: #38bdf8;
+      --warn: #f59e0b;
+      --text: #e8f0fa;
+      --muted: #8ea4be;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); padding: 12px;
+      user-select: none; overflow-x: hidden;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    h1 { margin: 0; font-size: 1.18rem; color: var(--accent); letter-spacing: 0.4px; }
+    .sub { color: var(--muted); font-size: 0.78rem; }
+    .badge {
+      padding: 4px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--accent2); color: var(--accent2); background: var(--card);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(420px, 1.35fr) 390px 310px;
+      gap: 12px;
+      height: calc(100vh - 74px);
+      min-height: 580px;
+    }
+    @media (max-width: 1150px) { .layout { grid-template-columns: 1fr 1fr; height: auto; } }
+    @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    .card.scroll { overflow-y: auto; }
+    .pane-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; gap: 6px; flex-wrap: wrap;
+    }
+    .pane-title {
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.6px; color: var(--accent2);
+    }
+    #pcb3dWrap {
+      position: relative; flex: 1; min-height: 380px;
+      background: radial-gradient(circle at 50% 42%, #1d2d44 0%, #0b111b 100%);
+      border-radius: 10px; border: 1px solid #243650; overflow: hidden;
+    }
+    #pcbOverlay {
+      position: absolute; bottom: 8px; left: 8px; right: 8px;
+      background: rgba(9, 14, 22, 0.88); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 11px; font-size: 0.78rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      pointer-events: none;
+    }
+    #pcbOverlay strong { color: var(--accent); }
+    .scope-bezel {
+      background: #05090f; border: 2px solid #2c3f59; border-radius: 10px;
+      padding: 8px; text-align: center;
+    }
+    #scopeCanvas {
+      width: 100%; max-width: 360px; aspect-ratio: 1 / 1;
+      background: #020a06; border-radius: 6px; display: block; margin: 0 auto;
+    }
+    .scope-meta {
+      display: flex; justify-content: space-between; font-size: 0.74rem;
+      color: var(--muted); margin-top: 6px; font-family: monospace;
+    }
+    .probe-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
+    }
+    .probe-chip {
+      background: #0a111a; border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 9px; font-family: monospace; font-size: 0.78rem;
+    }
+    .probe-chip.ch1 { border-left: 4px solid #facc15; }
+    .probe-chip.ch2 { border-left: 4px solid #38bdf8; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    button {
+      background: #172436; color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 6px 10px; cursor: pointer; font-weight: 600;
+      font-size: 0.77rem; transition: 0.12s;
+    }
+    button:hover { border-color: var(--accent); }
+    button.active { background: #103a29; border-color: var(--accent); color: var(--accent); }
+    button.warn.active { background: #412908; border-color: var(--warn); color: var(--warn); }
+    textarea, input[type="file"], input[type="range"] {
+      width: 100%; background: #0a111a; color: var(--text);
+      border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px;
+      font-family: monospace; font-size: 0.83rem;
+    }
+    label { display: block; font-size: 0.75rem; color: var(--muted); margin: 8px 0 4px; }
+    .sec {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.7px;
+      color: var(--accent2); margin: 10px 0 6px; font-weight: 700;
+    }
+    .sec:first-child { margin-top: 0; }
+    .volt-box {
+      font-family: monospace; font-size: 0.77rem; padding: 7px 9px;
+      background: #0a111a; border: 1px solid var(--border); border-radius: 7px;
+      color: var(--accent); margin-top: 6px;
+    }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.72rem;
+      color: var(--muted); margin-top: 6px;
+    }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AeroScope-256 — 3D KiCad PCB & Osiloskop Laboratuvarı</h1>
+      <div class="sub">Aksu Uçak Bakım MTAL • Sıfır Entegreli Çift 8-Bit R-2R DAC HAT</div>
+    </div>
+    <span id="hwBadge" class="badge">3D PCB + ADS-1022B Simülatörü</span>
+  </header>
+
+  <div class="layout">
+    <!-- COLUMN 1: Authentic KiCad 3D PCB -->
+    <div class="card">
+      <div class="pane-head">
+        <span class="pane-title">Gerçek KiCad 3D PCB (AeroScope256_HAT.glb)</span>
+        <div class="btn-row" style="margin:0;">
+          <button onclick="setCam('iso')">İzometrik</button>
+          <button onclick="setCam('top')">Üstten</button>
+          <button onclick="setCam('bottom')">Arka (Pinout)</button>
+          <button onclick="setCam('probes')">Problar</button>
+        </div>
+      </div>
+      <div id="pcb3dWrap">
+        <div id="pcbOverlay">
+          <div id="inspectText"><strong>İpucu:</strong> Kartı döndür, <strong>SW1/SW2/SW3</strong> butonlarına bas veya herhangi bir elemana tıkla!</div>
+          <div style="font-family:monospace; color:#38bdf8;" id="modelStatus">Yükleniyor...</div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#1f75d1;"></i>20k %1 (Kır-Siy-Siy-Kır-Kah) • 10k %1 (Kah-Siy-Siy-Kır-Kah)</span>
+        <span><i class="dot" style="background:#facc15;"></i>CH1 Sarı Kancalı Prob</span>
+        <span><i class="dot" style="background:#38bdf8;"></i>CH2 Mavi Kancalı Prob</span>
+      </div>
+    </div>
+
+    <!-- COLUMN 2: Live AA TECH ADS-1022B -->
+    <div class="card">
+      <div class="pane-head">
+        <span class="pane-title">AA TECH ADS-1022B • X-Y Ekranı</span>
+        <div class="btn-row" style="margin:0;">
+          <button id="btnDots" class="active" onclick="setRenderStyle('dots')">Dots</button>
+          <button id="btnVectors" onclick="setRenderStyle('vectors')">Vectors</button>
+          <button onclick="togglePlay()" id="btnPlay">Duraklat</button>
+        </div>
+      </div>
+      <div class="scope-bezel">
+        <canvas id="scopeCanvas" width="360" height="360"></canvas>
+        <div class="scope-meta">
+          <span>500mV/div • DC • 1X</span>
+          <span id="metaStats">0 nokta • 0 FPS</span>
+        </div>
+      </div>
+      <div class="probe-bar">
+        <div class="probe-chip ch1">CH1 (X_OUT)<br><strong id="ch1Volt">1.65 V</strong> ort.</div>
+        <div class="probe-chip ch2">CH2 (Y_OUT)<br><strong id="ch2Volt">1.65 V</strong> ort.</div>
+      </div>
+      <div class="sec">Canlı Donanım Stres & Tolerans Testi</div>
+      <div class="btn-row">
+        <button id="btnResMatched" class="active" onclick="setStress({resistor_mode:'matched'})">%0.2 Eşleştirilmiş MSB</button>
+        <button id="btnResRandom" class="warn" onclick="setStress({resistor_mode:'random1pct'})">%1 Rastgele (DNL Bozulma)</button>
+      </div>
+      <div class="btn-row">
+        <button id="btnCapOff" class="active" onclick="setStress({cap_filter:false})">CX1/CY1 Boş (1.2 MHz)</button>
+        <button id="btnCapOn" class="warn" onclick="setStress({cap_filter:true})">100pF Takılı (RC Yuvarlama)</button>
+      </div>
+      <label for="rateSlider">Örnekleme Hızı: <strong id="rateLabel">180 kHz</strong></label>
+      <input type="range" id="rateSlider" min="50000" max="500000" step="10000" value="180000"
+             onchange="setStress({sample_rate_hz: Number(this.value)})"
+             oninput="document.getElementById('rateLabel').textContent=(this.value/1000)+' kHz'" />
+    </div>
+
+    <!-- COLUMN 3: Controls -->
+    <div class="card scroll">
+      <div class="sec">1. Sunum Modları (veya 3D SW1'e Tıkla)</div>
+      <div class="btn-row">
+        <button id="mode-jet3d" onclick="setMode('jet3d')">3D Uçak</button>
+        <button id="mode-text" onclick="setMode('text')">Yazı</button>
+        <button id="mode-calibration" onclick="setMode('calibration')">Kalibrasyon</button>
+        <button id="mode-image" onclick="setMode('image')">Görsel</button>
+        <button id="mode-video" onclick="setMode('video')">Video</button>
+      </div>
+
+      <div class="sec">2. Canlı Yazı Gönder</div>
+      <textarea id="textInput" rows="3">AKSU UCAK
+BAKIM MTAL
+AEROSCOPE-256</textarea>
+      <div class="btn-row" style="margin-top:6px;">
+        <button onclick="sendText()">Osiloskopa Yazdır</button>
+        <button onclick="quickText('AKSU UCAK\nBAKIM MTAL')">Okul</button>
+        <button onclick="quickText('10. SINIF\nDIJITAL\nATOLYE')">Ders</button>
+      </div>
+
+      <div class="sec">3. Görsel (PNG/JPG) / Video (MP4)</div>
+      <input type="file" id="mediaFile" accept=".png,.jpg,.jpeg,.bmp,.mp4,.avi,.mov" />
+      <div class="btn-row" style="margin-top:6px;">
+        <button onclick="uploadMedia()">Yükle ve Aç</button>
+        <span id="uploadStatus" class="sub" style="align-self:center;"></span>
+      </div>
+
+      <div class="sec">4. Multimetre DC Testi</div>
+      <div class="btn-row">
+        {% for p in multimeter_presets %}
+        <button onclick="setMultimeter({{ p.x }}, {{ p.y }})">{{ p.label }}</button>
+        {% endfor %}
+      </div>
+      <div id="voltReadout" class="volt-box">Normal çizim modu aktif</div>
+    </div>
+  </div>
+
+  <!-- 100% Offline Bundled Three.js -->
+  <script src="/static/js/three.min.js"></script>
+  <script src="/static/js/OrbitControls.js"></script>
+  <script src="/static/js/GLTFLoader.js"></script>
+
+  <script>
+    const wrap = document.getElementById("pcb3dWrap");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / wrap.clientHeight, 0.5, 500);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.92;
+    wrap.insertBefore(renderer.domElement, wrap.firstChild);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+
+    // Balanced studio lighting so dark-green solder mask & white silkscreen have crisp contrast
+    scene.add(new THREE.HemisphereLight(0xdce8f8, 0x1a2634, 0.72));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 0.95);
+    keyLight.position.set(45, 95, 55);
+    scene.add(keyLight);
+    const fillLight = new THREE.DirectionalLight(0x99c8ff, 0.45);
+    fillLight.position.set(-55, 45, -45);
+    scene.add(fillLight);
+
+    const boardGroup = new THREE.Group();
+    scene.add(boardGroup);
+
+    const BOARD_W = 65.0, BOARD_H = 56.0;
+    const clickableMeshes = [];
+    let ledD1Light = null, ledD2Light = null;
+    let liveVx = 1.65, liveVy = 1.65;
+
+    function kicadTo3D(kx, ky, kz) {
+      return new THREE.Vector3(kx - BOARD_W / 2, kz, ky - BOARD_H / 2);
+    }
+
+    // Authentic retractable hook-tip oscilloscope probe (matching user's school lab photo)
+    function createOscilloscopeProbe(kx, ky, ringColor, label) {
+      const g = new THREE.Group();
+      const base = kicadTo3D(kx, ky, 6.2);
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0x161b22, roughness: 0.45, metalness: 0.15 });
+      const metalMat = new THREE.MeshStandardMaterial({ color: 0xb8c4d4, roughness: 0.25, metalness: 0.8 });
+
+      // Retractable hook sleeve grabbing X_OUT / Y_OUT pin
+      const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 1.05, 5.0, 14), bodyMat);
+      tip.position.set(0, 2.2, 0);
+      g.add(tip);
+      const hookMetal = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 2.2, 10), metalMat);
+      hookMetal.position.set(0, -0.4, 0);
+      g.add(hookMetal);
+
+      // Main black probe handle angled outward cleanly
+      const handle = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.9, 16, 16), bodyMat);
+      handle.position.set(0, 12.2, 0);
+      g.add(handle);
+
+      // Colored channel ring (Yellow CH1 / Blue CH2)
+      const ring = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.96, 1.96, 2.2, 16),
+        new THREE.MeshStandardMaterial({ color: ringColor, emissive: ringColor, emissiveIntensity: 0.3 })
+      );
+      ring.position.set(0, 16.5, 0);
+      g.add(ring);
+
+      // Black ground alligator clip on the adjacent GND pin (ky + 3.0)
+      const gndClip = new THREE.Mesh(new THREE.BoxGeometry(1.3, 3.0, 1.3), bodyMat);
+      gndClip.position.set(0.4, 0.6, 3.0);
+      g.add(gndClip);
+
+      g.position.copy(base);
+      g.rotation.z = -0.42;
+      g.traverse(ch => {
+        if (ch.isMesh) {
+          ch.userData = { ref: label, value: "ADS-1022B 1X Kancalı Prob", desc: `${label} kancalı prob + timsah GND klipsi (1 MΩ // 18 pF)` };
+          clickableMeshes.push(ch);
+        }
+      });
+      return g;
+    }
+
+    // Load the REAL KiCad 10.0 GLB (already contains colored blue 1% resistors, caps, header, LEDs, buttons & silkscreen!)
+    const gltfLoader = new THREE.GLTFLoader();
+    gltfLoader.load(
+      "/static/model/AeroScope256_HAT.glb",
+      (gltf) => {
+        const model = gltf.scene;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+        const scaleFactor = size.x < 1.0 ? 1000.0 : 1.0;
+        model.scale.setScalar(scaleFactor);
+
+        const box2 = new THREE.Box3().setFromObject(model);
+        const center = new THREE.Vector3();
+        box2.getCenter(center);
+        // Align board top cleanly around y = 0..1.6 mm (J1 female socket extends ~8.5mm below bottom)
+        model.position.set(-center.x, -box2.min.y - 10.1, -center.z);
+        // Deepen KiCad's pale GLB solder mask to rich dark PCB green so white silkscreen pops!
+        model.traverse(obj => {
+          if (obj.isMesh && obj.material && obj.material.color) {
+            const c = obj.material.color;
+            if (c.g > c.r * 1.15 && c.g > c.b * 1.05 && c.g > 0.25) {
+              c.setRGB(0.06, 0.22, 0.11);
+              obj.material.roughness = 0.55;
+            }
+          }
+        });
+        boardGroup.add(model);
+        document.getElementById("modelStatus").textContent = "Gerçek KiCad 3D Yüklü";
+      },
+      undefined,
+      () => { document.getElementById("modelStatus").textContent = "GLB yükleme hatası"; }
+    );
+
+    // Load metadata for invisible click hitboxes, glowing LED halos & realistic probes
+    fetch("/static/model/board_metadata.json").then(r => r.json()).then(meta => {
+      meta.components.forEach(c => {
+        const isBtn = c.ref.startsWith("SW");
+        const hitW = isBtn ? 6.4 : (c.ref === "J1" ? 51.0 : 3.2);
+        const hitD = isBtn ? 6.4 : (c.ref === "J1" ? 5.2 : 7.0);
+        const hitH = isBtn ? 4.8 : (c.ref === "J1" ? 9.0 : 4.2);
+
+        const hit = new THREE.Mesh(
+          new THREE.BoxGeometry(hitW, hitH, hitD),
+          new THREE.MeshBasicMaterial({ visible: false })
+        );
+        hit.position.copy(kicadTo3D(c.cx, c.cy, hitH / 2 + 1.0));
+        hit.userData = { ...c, isButton: isBtn };
+        clickableMeshes.push(hit);
+        boardGroup.add(hit);
+
+        if (c.ref === "D1" || c.ref === "D2") {
+          const isD1 = c.ref === "D1";
+          const col = isD1 ? 0xff3333 : 0x3b82f6;
+          const pt = new THREE.PointLight(col, 1.4, 14);
+          pt.position.copy(kicadTo3D(c.cx, c.cy, 8.5));
+          boardGroup.add(pt);
+          if (isD1) ledD1Light = pt; else ledD2Light = pt;
+        }
+      });
+
+      // Attach CH1 (Yellow) & CH2 (Blue) hook probes onto J2_X (52, 21.5) and J2_Y (52, 39.5)!
+      boardGroup.add(createOscilloscopeProbe(52.0, 21.5, 0xfacc15, "CH1_PROB (X)"));
+      boardGroup.add(createOscilloscopeProbe(52.0, 39.5, 0x38bdf8, "CH2_PROB (Y)"));
+    });
+
+    function setCam(preset) {
+      if (preset === "iso") { camera.position.set(28, 76, 74); controls.target.set(2, 2, 0); }
+      else if (preset === "top") { camera.position.set(0, 96, 0.1); controls.target.set(0, 0, 0); }
+      else if (preset === "bottom") { camera.position.set(0, -94, 0.1); controls.target.set(0, 0, 0); }
+      else if (preset === "probes") { camera.position.set(56, 38, 36); controls.target.set(16, 4, 3); }
+      controls.update();
+    }
+    setCam("iso");
+
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    renderer.domElement.addEventListener("pointerdown", async (ev) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      mouse.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(clickableMeshes, false);
+      if (!hits.length) return;
+      const data = hits[0].object.userData;
+      if (!data || !data.ref) return;
+
+      let vInfo = "";
+      if (data.nets && data.nets.some(n => n.startsWith("X"))) vInfo = ` | Canlı X_OUT ≈ ${liveVx} V`;
+      if (data.nets && data.nets.some(n => n.startsWith("Y"))) vInfo = ` | Canlı Y_OUT ≈ ${liveVy} V`;
+      document.getElementById("inspectText").innerHTML =
+        `<strong>${data.ref}</strong> (${data.value}) — ${data.desc}${vInfo}`;
+
+      if (data.isButton) {
+        await fetch(`/api/button/${data.ref}`, { method: "POST" });
+        refreshState();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = wrap.clientWidth / wrap.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    });
+
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate3D();
+
+    // ==================== 2. ADS-1022B OSCILLOSCOPE ====================
+    const canvas = document.getElementById("scopeCanvas");
+    const ctx = canvas.getContext("2d");
+    let renderStyle = "dots";
+    let isPlaying = true;
+
+    function setRenderStyle(style) {
+      renderStyle = style;
+      document.getElementById("btnDots").classList.toggle("active", style === "dots");
+      document.getElementById("btnVectors").classList.toggle("active", style === "vectors");
+    }
+
+    async function setMode(mode) {
+      await fetch("/api/mode", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode }) });
+      refreshState();
+    }
+
+    async function sendText() {
+      const text = document.getElementById("textInput").value;
+      await fetch("/api/text", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, border: true }) });
+      refreshState();
+    }
+
+    function quickText(t) { document.getElementById("textInput").value = t; sendText(); }
+
+    async function togglePlay() {
+      isPlaying = !isPlaying;
+      await fetch("/api/settings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ playing: isPlaying }) });
+      refreshState();
+    }
+
+    async function setStress(payload) {
+      await fetch("/api/settings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      refreshState();
+    }
+
+    async function setMultimeter(x, y) {
+      const res = await fetch("/api/multimeter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ x, y }) });
+      const d = await res.json();
+      document.getElementById("voltReadout").textContent = `DC Sabit -> X(${d.x})=${d.expected_vx}V | Y(${d.y})=${d.expected_vy}V`;
+      refreshState();
+    }
+
+    async function uploadMedia() {
+      const input = document.getElementById("mediaFile");
+      if (!input.files.length) return;
+      const st = document.getElementById("uploadStatus");
+      st.textContent = "Dönüştürülüyor...";
+      const fd = new FormData();
+      fd.append("file", input.files[0]);
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const d = await res.json();
+      st.textContent = d.ok ? `Açıldı (${d.mode})` : `Hata: ${d.error}`;
+      refreshState();
+    }
+
+    async function refreshState() {
+      const s = await (await fetch("/api/state")).json();
+      isPlaying = s.playing;
+      document.getElementById("btnPlay").textContent = isPlaying ? "Duraklat" : "Devam Et";
+      ["jet3d", "text", "calibration", "image", "video"].forEach(m => {
+        const el = document.getElementById("mode-" + m);
+        if (el) el.classList.toggle("active", s.mode === m);
+      });
+      document.getElementById("btnResMatched").classList.toggle("active", s.resistor_mode === "matched");
+      document.getElementById("btnResRandom").classList.toggle("active", s.resistor_mode === "random1pct");
+      document.getElementById("btnCapOff").classList.toggle("active", !s.cap_filter);
+      document.getElementById("btnCapOn").classList.toggle("active", s.cap_filter);
+      if (s.mode !== "multimeter") {
+        document.getElementById("voltReadout").textContent = "Normal çizim modu aktif";
+      }
+    }
+
+    function drawGraticule() {
+      ctx.fillStyle = "rgba(2, 10, 6, 0.52)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "rgba(56, 242, 156, 0.13)";
+      ctx.lineWidth = 1;
+      for (let i = 1; i < 8; i++) {
+        const p = (canvas.width / 8) * i;
+        ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, canvas.height); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(canvas.width, p); ctx.stroke();
+      }
+    }
+
+    async function pollFrame() {
+      try {
+        const d = await (await fetch("/api/frame")).json();
+        drawGraticule();
+        const xs = d.x, ys = d.y, scale = canvas.width / 256.0;
+        ctx.fillStyle = "#38f29c";
+        ctx.strokeStyle = "rgba(56, 242, 156, 0.85)";
+        ctx.lineWidth = 1.5;
+
+        if (renderStyle === "dots" || xs.length === 1) {
+          for (let i = 0; i < xs.length; i++) {
+            ctx.fillRect(xs[i] * scale - 1, (255 - ys[i]) * scale - 1, 2.2, 2.2);
+          }
+        } else {
+          ctx.beginPath();
+          for (let i = 0; i < xs.length; i++) {
+            const px = xs[i] * scale, py = (255 - ys[i]) * scale;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+        liveVx = d.live_vx; liveVy = d.live_vy;
+        document.getElementById("ch1Volt").textContent = `${liveVx.toFixed(2)} V`;
+        document.getElementById("ch2Volt").textContent = `${liveVy.toFixed(2)} V`;
+        document.getElementById("metaStats").textContent = `${d.count} nokta • ${d.fps} FPS`;
+
+        if (ledD1Light) {
+          ledD1Light.intensity = d.mode === "multimeter" ? 0.15 : (1.1 + 0.6 * Math.sin(performance.now() * 0.012));
+        }
+        if (ledD2Light) ledD2Light.intensity = 1.3;
+      } catch (e) {}
+      setTimeout(pollFrame, 45);
+    }
+
+    refreshState();
+    pollFrame();
+  </script>
+</body>
+</html>

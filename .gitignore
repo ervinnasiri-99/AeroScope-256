@@ -1,0 +1,18 @@
+# Python & Build Artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+software/build/
+software/dist/
+software/*.spec
+software/libdac.so
+software/venv/
+
+# Standalone Windows binary (attach to GitHub Releases instead of git history)
+AeroScope256.exe
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

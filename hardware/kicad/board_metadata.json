@@ -1,0 +1,1354 @@
+{
+  "board_w": 65.0,
+  "board_h": 56.0,
+  "components": [
+    {
+      "ref": "J1",
+      "value": "RPi 2x20 HAT Header",
+      "desc": "Raspberry Pi 4 40-pin GPIO konnektoru (Pin 1 kare pad = 3.3V)",
+      "cx": 32.5,
+      "cy": 3.5,
+      "nets": [
+        "GND",
+        "LED_ACT_GPIO",
+        "LED_RDY_GPIO",
+        "SW_CAL",
+        "SW_MODE",
+        "SW_PLAY",
+        "X0",
+        "X1",
+        "X2",
+        "X3",
+        "X4",
+        "X5",
+        "X6",
+        "X7",
+        "Y0",
+        "Y1",
+        "Y2",
+        "Y3",
+        "Y4",
+        "Y5",
+        "Y6",
+        "Y7"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 8.37,
+          "y": 4.77,
+          "net": "NC_1"
+        },
+        {
+          "pin": "2",
+          "x": 8.37,
+          "y": 2.23,
+          "net": "NC_2"
+        },
+        {
+          "pin": "3",
+          "x": 10.91,
+          "y": 4.77,
+          "net": "NC_3"
+        },
+        {
+          "pin": "4",
+          "x": 10.91,
+          "y": 2.23,
+          "net": "NC_4"
+        },
+        {
+          "pin": "5",
+          "x": 13.45,
+          "y": 4.77,
+          "net": "NC_5"
+        },
+        {
+          "pin": "6",
+          "x": 13.45,
+          "y": 2.23,
+          "net": "GND"
+        },
+        {
+          "pin": "7",
+          "x": 15.99,
+          "y": 4.77,
+          "net": "X0"
+        },
+        {
+          "pin": "8",
+          "x": 15.99,
+          "y": 2.23,
+          "net": "NC_8"
+        },
+        {
+          "pin": "9",
+          "x": 18.53,
+          "y": 4.77,
+          "net": "GND"
+        },
+        {
+          "pin": "10",
+          "x": 18.53,
+          "y": 2.23,
+          "net": "NC_10"
+        },
+        {
+          "pin": "11",
+          "x": 21.07,
+          "y": 4.77,
+          "net": "Y3"
+        },
+        {
+          "pin": "12",
+          "x": 21.07,
+          "y": 2.23,
+          "net": "Y4"
+        },
+        {
+          "pin": "13",
+          "x": 23.61,
+          "y": 4.77,
+          "net": "NC_13"
+        },
+        {
+          "pin": "14",
+          "x": 23.61,
+          "y": 2.23,
+          "net": "GND"
+        },
+        {
+          "pin": "15",
+          "x": 26.15,
+          "y": 4.77,
+          "net": "SW_MODE"
+        },
+        {
+          "pin": "16",
+          "x": 26.15,
+          "y": 2.23,
+          "net": "SW_PLAY"
+        },
+        {
+          "pin": "17",
+          "x": 28.69,
+          "y": 4.77,
+          "net": "NC_17"
+        },
+        {
+          "pin": "18",
+          "x": 28.69,
+          "y": 2.23,
+          "net": "SW_CAL"
+        },
+        {
+          "pin": "19",
+          "x": 31.23,
+          "y": 4.77,
+          "net": "X6"
+        },
+        {
+          "pin": "20",
+          "x": 31.23,
+          "y": 2.23,
+          "net": "GND"
+        },
+        {
+          "pin": "21",
+          "x": 33.77,
+          "y": 4.77,
+          "net": "X5"
+        },
+        {
+          "pin": "22",
+          "x": 33.77,
+          "y": 2.23,
+          "net": "LED_ACT_GPIO"
+        },
+        {
+          "pin": "23",
+          "x": 36.31,
+          "y": 4.77,
+          "net": "X7"
+        },
+        {
+          "pin": "24",
+          "x": 36.31,
+          "y": 2.23,
+          "net": "X4"
+        },
+        {
+          "pin": "25",
+          "x": 38.85,
+          "y": 4.77,
+          "net": "GND"
+        },
+        {
+          "pin": "26",
+          "x": 38.85,
+          "y": 2.23,
+          "net": "X3"
+        },
+        {
+          "pin": "27",
+          "x": 41.39,
+          "y": 4.77,
+          "net": "NC_27"
+        },
+        {
+          "pin": "28",
+          "x": 41.39,
+          "y": 2.23,
+          "net": "NC_28"
+        },
+        {
+          "pin": "29",
+          "x": 43.93,
+          "y": 4.77,
+          "net": "X1"
+        },
+        {
+          "pin": "30",
+          "x": 43.93,
+          "y": 2.23,
+          "net": "GND"
+        },
+        {
+          "pin": "31",
+          "x": 46.47,
+          "y": 4.77,
+          "net": "X2"
+        },
+        {
+          "pin": "32",
+          "x": 46.47,
+          "y": 2.23,
+          "net": "Y0"
+        },
+        {
+          "pin": "33",
+          "x": 49.01,
+          "y": 4.77,
+          "net": "Y1"
+        },
+        {
+          "pin": "34",
+          "x": 49.01,
+          "y": 2.23,
+          "net": "GND"
+        },
+        {
+          "pin": "35",
+          "x": 51.55,
+          "y": 4.77,
+          "net": "Y5"
+        },
+        {
+          "pin": "36",
+          "x": 51.55,
+          "y": 2.23,
+          "net": "Y2"
+        },
+        {
+          "pin": "37",
+          "x": 54.09,
+          "y": 4.77,
+          "net": "LED_RDY_GPIO"
+        },
+        {
+          "pin": "38",
+          "x": 54.09,
+          "y": 2.23,
+          "net": "Y6"
+        },
+        {
+          "pin": "39",
+          "x": 56.63,
+          "y": 4.77,
+          "net": "GND"
+        },
+        {
+          "pin": "40",
+          "x": 56.63,
+          "y": 2.23,
+          "net": "Y7"
+        }
+      ]
+    },
+    {
+      "ref": "RX_T",
+      "value": "20k 1%",
+      "desc": "X-DAC GND sonlandirma direnci (2R)",
+      "cx": 6.0,
+      "cy": 17.75,
+      "nets": [
+        "GND",
+        "XN0"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 6.0,
+          "y": 14.0,
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "x": 6.0,
+          "y": 21.5,
+          "net": "XN0"
+        }
+      ]
+    },
+    {
+      "ref": "RX_2R0",
+      "value": "20k 1%",
+      "desc": "X-DAC Bit 0 (GPIO 4) 2R bacagi",
+      "cx": 10.0,
+      "cy": 17.75,
+      "nets": [
+        "X0",
+        "XN0"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 10.0,
+          "y": 14.0,
+          "net": "X0"
+        },
+        {
+          "pin": "2",
+          "x": 10.0,
+          "y": 21.5,
+          "net": "XN0"
+        }
+      ]
+    },
+    {
+      "ref": "RX_2R1",
+      "value": "20k 1%",
+      "desc": "X-DAC Bit 1 (GPIO 5) 2R bacagi",
+      "cx": 14.0,
+      "cy": 17.75,
+      "nets": [
+        "X1",
+        "XN1"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 14.0,
+          "y": 14.0,
+          "net": "X1"
+        },
+        {
+          "pin": "2",
+          "x": 14.0,
+          "y": 21.5,
+          "net": "XN1"
+        }
+      ]
+    },
+    {
+      "ref": "RX_2R2",
+      "value": "20k 1%",
+      "desc": "X-DAC Bit 2 (GPIO 6) 2R bacagi",
+      "cx": 18.0,
+      "cy": 17.75,
+      "nets": [
+        "X2",
+        "XN2"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 18.0,
+          "y": 14.0,
+          "net": "X2"
+        },
+        {
+          "pin": "2",
+          "x": 18.0,
+          "y": 21.5,
+          "net": "XN2"
+        }
+      ]
+    },
+    {
+      "ref": "RX_2R3",
+      "value": "20k 1%",
+      "desc": "X-DAC Bit 3 (GPIO 7) 2R bacagi",
+      "cx": 22.0,
+      "cy": 17.75,
+      "nets": [
+        "X3",
+        "XN3"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 22.0,
+          "y": 14.0,
+          "net": "X3"
+        },
+        {
+          "pin": "2",
+          "x": 22.0,
+          "y": 21.5,
+          "net": "XN3"
+        }
+      ]
+    },
+    {
+      "ref": "RX_2R4",
+      "value": "20k 1%",
+      "desc": "X-DAC Bit 4 (GPIO 8) 2R bacagi",
+      "cx": 26.0,
+      "cy": 17.75,
+      "nets": [
+        "X4",
+        "XN4"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 26.0,
+          "y": 14.0,
+          "net": "X4"
+        },
+        {
+          "pin": "2",
+          "x": 26.0,
+          "y": 21.5,
+          "net": "XN4"
+        }
+      ]
+    },
+    {
+      "ref": "RX_2R5",
+      "value": "20k 1%",
+      "desc": "X-DAC Bit 5 (GPIO 9) 2R bacagi [MSB - Multimetre ile eslestir!]",
+      "cx": 30.0,
+      "cy": 17.75,
+      "nets": [
+        "X5",
+        "XN5"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 30.0,
+          "y": 14.0,
+          "net": "X5"
+        },
+        {
+          "pin": "2",
+          "x": 30.0,
+          "y": 21.5,
+          "net": "XN5"
+        }
+      ]
+    },
+    {
+      "ref": "RX_2R6",
+      "value": "20k 1%",
+      "desc": "X-DAC Bit 6 (GPIO 10) 2R bacagi [MSB - Multimetre ile eslestir!]",
+      "cx": 34.0,
+      "cy": 17.75,
+      "nets": [
+        "X6",
+        "XN6"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 34.0,
+          "y": 14.0,
+          "net": "X6"
+        },
+        {
+          "pin": "2",
+          "x": 34.0,
+          "y": 21.5,
+          "net": "XN6"
+        }
+      ]
+    },
+    {
+      "ref": "RX_2R7",
+      "value": "20k 1%",
+      "desc": "X-DAC Bit 7 (GPIO 11) 2R bacagi [MSB - Multimetre ile eslestir!]",
+      "cx": 38.0,
+      "cy": 17.75,
+      "nets": [
+        "X7",
+        "X_OUT"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 38.0,
+          "y": 14.0,
+          "net": "X7"
+        },
+        {
+          "pin": "2",
+          "x": 38.0,
+          "y": 21.5,
+          "net": "X_OUT"
+        }
+      ]
+    },
+    {
+      "ref": "RX_R0",
+      "value": "10k 1%",
+      "desc": "X-DAC R omurga direnci (Bit 0 -> Bit 1)",
+      "cx": 12.0,
+      "cy": 24.0,
+      "nets": [
+        "XN0",
+        "XN1"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 10.0,
+          "y": 24.0,
+          "net": "XN0"
+        },
+        {
+          "pin": "2",
+          "x": 14.0,
+          "y": 24.0,
+          "net": "XN1"
+        }
+      ]
+    },
+    {
+      "ref": "RX_R1",
+      "value": "10k 1%",
+      "desc": "X-DAC R omurga direnci (Bit 1 -> Bit 2)",
+      "cx": 16.0,
+      "cy": 26.5,
+      "nets": [
+        "XN1",
+        "XN2"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 14.0,
+          "y": 26.5,
+          "net": "XN1"
+        },
+        {
+          "pin": "2",
+          "x": 18.0,
+          "y": 26.5,
+          "net": "XN2"
+        }
+      ]
+    },
+    {
+      "ref": "RX_R2",
+      "value": "10k 1%",
+      "desc": "X-DAC R omurga direnci (Bit 2 -> Bit 3)",
+      "cx": 20.0,
+      "cy": 24.0,
+      "nets": [
+        "XN2",
+        "XN3"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 18.0,
+          "y": 24.0,
+          "net": "XN2"
+        },
+        {
+          "pin": "2",
+          "x": 22.0,
+          "y": 24.0,
+          "net": "XN3"
+        }
+      ]
+    },
+    {
+      "ref": "RX_R3",
+      "value": "10k 1%",
+      "desc": "X-DAC R omurga direnci (Bit 3 -> Bit 4)",
+      "cx": 24.0,
+      "cy": 26.5,
+      "nets": [
+        "XN3",
+        "XN4"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 22.0,
+          "y": 26.5,
+          "net": "XN3"
+        },
+        {
+          "pin": "2",
+          "x": 26.0,
+          "y": 26.5,
+          "net": "XN4"
+        }
+      ]
+    },
+    {
+      "ref": "RX_R4",
+      "value": "10k 1%",
+      "desc": "X-DAC R omurga direnci (Bit 4 -> Bit 5) [MSB - Eslestir!]",
+      "cx": 28.0,
+      "cy": 24.0,
+      "nets": [
+        "XN4",
+        "XN5"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 26.0,
+          "y": 24.0,
+          "net": "XN4"
+        },
+        {
+          "pin": "2",
+          "x": 30.0,
+          "y": 24.0,
+          "net": "XN5"
+        }
+      ]
+    },
+    {
+      "ref": "RX_R5",
+      "value": "10k 1%",
+      "desc": "X-DAC R omurga direnci (Bit 5 -> Bit 6) [MSB - Eslestir!]",
+      "cx": 32.0,
+      "cy": 26.5,
+      "nets": [
+        "XN5",
+        "XN6"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 30.0,
+          "y": 26.5,
+          "net": "XN5"
+        },
+        {
+          "pin": "2",
+          "x": 34.0,
+          "y": 26.5,
+          "net": "XN6"
+        }
+      ]
+    },
+    {
+      "ref": "RX_R6",
+      "value": "10k 1%",
+      "desc": "X-DAC R omurga direnci (Bit 6 -> Bit 7) [MSB - Eslestir!]",
+      "cx": 36.0,
+      "cy": 24.0,
+      "nets": [
+        "XN6",
+        "X_OUT"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 34.0,
+          "y": 24.0,
+          "net": "XN6"
+        },
+        {
+          "pin": "2",
+          "x": 38.0,
+          "y": 24.0,
+          "net": "X_OUT"
+        }
+      ]
+    },
+    {
+      "ref": "RY_T",
+      "value": "20k 1%",
+      "desc": "Y-DAC GND sonlandirma direnci (2R)",
+      "cx": 6.0,
+      "cy": 35.75,
+      "nets": [
+        "GND",
+        "YN0"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 6.0,
+          "y": 32.0,
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "x": 6.0,
+          "y": 39.5,
+          "net": "YN0"
+        }
+      ]
+    },
+    {
+      "ref": "RY_2R0",
+      "value": "20k 1%",
+      "desc": "Y-DAC Bit 0 (GPIO 12) 2R bacagi",
+      "cx": 10.0,
+      "cy": 35.75,
+      "nets": [
+        "Y0",
+        "YN0"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 10.0,
+          "y": 32.0,
+          "net": "Y0"
+        },
+        {
+          "pin": "2",
+          "x": 10.0,
+          "y": 39.5,
+          "net": "YN0"
+        }
+      ]
+    },
+    {
+      "ref": "RY_2R1",
+      "value": "20k 1%",
+      "desc": "Y-DAC Bit 1 (GPIO 13) 2R bacagi",
+      "cx": 14.0,
+      "cy": 35.75,
+      "nets": [
+        "Y1",
+        "YN1"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 14.0,
+          "y": 32.0,
+          "net": "Y1"
+        },
+        {
+          "pin": "2",
+          "x": 14.0,
+          "y": 39.5,
+          "net": "YN1"
+        }
+      ]
+    },
+    {
+      "ref": "RY_2R2",
+      "value": "20k 1%",
+      "desc": "Y-DAC Bit 2 (GPIO 16) 2R bacagi",
+      "cx": 18.0,
+      "cy": 35.75,
+      "nets": [
+        "Y2",
+        "YN2"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 18.0,
+          "y": 32.0,
+          "net": "Y2"
+        },
+        {
+          "pin": "2",
+          "x": 18.0,
+          "y": 39.5,
+          "net": "YN2"
+        }
+      ]
+    },
+    {
+      "ref": "RY_2R3",
+      "value": "20k 1%",
+      "desc": "Y-DAC Bit 3 (GPIO 17) 2R bacagi",
+      "cx": 22.0,
+      "cy": 35.75,
+      "nets": [
+        "Y3",
+        "YN3"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 22.0,
+          "y": 32.0,
+          "net": "Y3"
+        },
+        {
+          "pin": "2",
+          "x": 22.0,
+          "y": 39.5,
+          "net": "YN3"
+        }
+      ]
+    },
+    {
+      "ref": "RY_2R4",
+      "value": "20k 1%",
+      "desc": "Y-DAC Bit 4 (GPIO 18) 2R bacagi",
+      "cx": 26.0,
+      "cy": 35.75,
+      "nets": [
+        "Y4",
+        "YN4"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 26.0,
+          "y": 32.0,
+          "net": "Y4"
+        },
+        {
+          "pin": "2",
+          "x": 26.0,
+          "y": 39.5,
+          "net": "YN4"
+        }
+      ]
+    },
+    {
+      "ref": "RY_2R5",
+      "value": "20k 1%",
+      "desc": "Y-DAC Bit 5 (GPIO 19) 2R bacagi [MSB - Multimetre ile eslestir!]",
+      "cx": 30.0,
+      "cy": 35.75,
+      "nets": [
+        "Y5",
+        "YN5"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 30.0,
+          "y": 32.0,
+          "net": "Y5"
+        },
+        {
+          "pin": "2",
+          "x": 30.0,
+          "y": 39.5,
+          "net": "YN5"
+        }
+      ]
+    },
+    {
+      "ref": "RY_2R6",
+      "value": "20k 1%",
+      "desc": "Y-DAC Bit 6 (GPIO 20) 2R bacagi [MSB - Multimetre ile eslestir!]",
+      "cx": 34.0,
+      "cy": 35.75,
+      "nets": [
+        "Y6",
+        "YN6"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 34.0,
+          "y": 32.0,
+          "net": "Y6"
+        },
+        {
+          "pin": "2",
+          "x": 34.0,
+          "y": 39.5,
+          "net": "YN6"
+        }
+      ]
+    },
+    {
+      "ref": "RY_2R7",
+      "value": "20k 1%",
+      "desc": "Y-DAC Bit 7 (GPIO 21) 2R bacagi [MSB - Multimetre ile eslestir!]",
+      "cx": 38.0,
+      "cy": 35.75,
+      "nets": [
+        "Y7",
+        "Y_OUT"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 38.0,
+          "y": 32.0,
+          "net": "Y7"
+        },
+        {
+          "pin": "2",
+          "x": 38.0,
+          "y": 39.5,
+          "net": "Y_OUT"
+        }
+      ]
+    },
+    {
+      "ref": "RY_R0",
+      "value": "10k 1%",
+      "desc": "Y-DAC R omurga direnci (Bit 0 -> Bit 1)",
+      "cx": 12.0,
+      "cy": 42.0,
+      "nets": [
+        "YN0",
+        "YN1"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 10.0,
+          "y": 42.0,
+          "net": "YN0"
+        },
+        {
+          "pin": "2",
+          "x": 14.0,
+          "y": 42.0,
+          "net": "YN1"
+        }
+      ]
+    },
+    {
+      "ref": "RY_R1",
+      "value": "10k 1%",
+      "desc": "Y-DAC R omurga direnci (Bit 1 -> Bit 2)",
+      "cx": 16.0,
+      "cy": 44.5,
+      "nets": [
+        "YN1",
+        "YN2"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 14.0,
+          "y": 44.5,
+          "net": "YN1"
+        },
+        {
+          "pin": "2",
+          "x": 18.0,
+          "y": 44.5,
+          "net": "YN2"
+        }
+      ]
+    },
+    {
+      "ref": "RY_R2",
+      "value": "10k 1%",
+      "desc": "Y-DAC R omurga direnci (Bit 2 -> Bit 3)",
+      "cx": 20.0,
+      "cy": 42.0,
+      "nets": [
+        "YN2",
+        "YN3"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 18.0,
+          "y": 42.0,
+          "net": "YN2"
+        },
+        {
+          "pin": "2",
+          "x": 22.0,
+          "y": 42.0,
+          "net": "YN3"
+        }
+      ]
+    },
+    {
+      "ref": "RY_R3",
+      "value": "10k 1%",
+      "desc": "Y-DAC R omurga direnci (Bit 3 -> Bit 4)",
+      "cx": 24.0,
+      "cy": 44.5,
+      "nets": [
+        "YN3",
+        "YN4"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 22.0,
+          "y": 44.5,
+          "net": "YN3"
+        },
+        {
+          "pin": "2",
+          "x": 26.0,
+          "y": 44.5,
+          "net": "YN4"
+        }
+      ]
+    },
+    {
+      "ref": "RY_R4",
+      "value": "10k 1%",
+      "desc": "Y-DAC R omurga direnci (Bit 4 -> Bit 5) [MSB - Eslestir!]",
+      "cx": 28.0,
+      "cy": 42.0,
+      "nets": [
+        "YN4",
+        "YN5"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 26.0,
+          "y": 42.0,
+          "net": "YN4"
+        },
+        {
+          "pin": "2",
+          "x": 30.0,
+          "y": 42.0,
+          "net": "YN5"
+        }
+      ]
+    },
+    {
+      "ref": "RY_R5",
+      "value": "10k 1%",
+      "desc": "Y-DAC R omurga direnci (Bit 5 -> Bit 6) [MSB - Eslestir!]",
+      "cx": 32.0,
+      "cy": 44.5,
+      "nets": [
+        "YN5",
+        "YN6"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 30.0,
+          "y": 44.5,
+          "net": "YN5"
+        },
+        {
+          "pin": "2",
+          "x": 34.0,
+          "y": 44.5,
+          "net": "YN6"
+        }
+      ]
+    },
+    {
+      "ref": "RY_R6",
+      "value": "10k 1%",
+      "desc": "Y-DAC R omurga direnci (Bit 6 -> Bit 7) [MSB - Eslestir!]",
+      "cx": 36.0,
+      "cy": 42.0,
+      "nets": [
+        "YN6",
+        "Y_OUT"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 34.0,
+          "y": 42.0,
+          "net": "YN6"
+        },
+        {
+          "pin": "2",
+          "x": 38.0,
+          "y": 42.0,
+          "net": "Y_OUT"
+        }
+      ]
+    },
+    {
+      "ref": "CX1",
+      "value": "100pF (OPT)",
+      "desc": "X-Ekseni opsiyonel RC filtre kapasitoru (once bos test edin!)",
+      "cx": 43.0,
+      "cy": 23.0,
+      "nets": [
+        "GND",
+        "X_OUT"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 43.0,
+          "y": 21.5,
+          "net": "X_OUT"
+        },
+        {
+          "pin": "2",
+          "x": 43.0,
+          "y": 24.5,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "CY1",
+      "value": "100pF (OPT)",
+      "desc": "Y-Ekseni opsiyonel RC filtre kapasitoru (once bos test edin!)",
+      "cx": 43.0,
+      "cy": 41.0,
+      "nets": [
+        "GND",
+        "Y_OUT"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 43.0,
+          "y": 39.5,
+          "net": "Y_OUT"
+        },
+        {
+          "pin": "2",
+          "x": 43.0,
+          "y": 42.5,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "J2_X",
+      "value": "CH1 Prob Pini",
+      "desc": "ADS-1022B CH1 (Sari Prob) baglanti pinleri: Pin 1=X_OUT, Pin 2=GND",
+      "cx": 52.0,
+      "cy": 23.0,
+      "nets": [
+        "GND",
+        "X_OUT"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 52.0,
+          "y": 21.5,
+          "net": "X_OUT"
+        },
+        {
+          "pin": "2",
+          "x": 52.0,
+          "y": 24.5,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "J2_Y",
+      "value": "CH2 Prob Pini",
+      "desc": "ADS-1022B CH2 (Mavi Prob) baglanti pinleri: Pin 1=Y_OUT, Pin 2=GND",
+      "cx": 52.0,
+      "cy": 41.0,
+      "nets": [
+        "GND",
+        "Y_OUT"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 52.0,
+          "y": 39.5,
+          "net": "Y_OUT"
+        },
+        {
+          "pin": "2",
+          "x": 52.0,
+          "y": 42.5,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "SW1",
+      "value": "Tact 6x6mm",
+      "desc": "Sonraki Mod Butonu (GPIO 22 -> GND)",
+      "cx": 13.0,
+      "cy": 50.5,
+      "nets": [
+        "GND",
+        "SW_MODE"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 10.0,
+          "y": 50.5,
+          "net": "SW_MODE"
+        },
+        {
+          "pin": "2",
+          "x": 16.0,
+          "y": 50.5,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "SW2",
+      "value": "Tact 6x6mm",
+      "desc": "Oynat / Duraklat Butonu (GPIO 23 -> GND)",
+      "cx": 23.0,
+      "cy": 50.5,
+      "nets": [
+        "GND",
+        "SW_PLAY"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 20.0,
+          "y": 50.5,
+          "net": "SW_PLAY"
+        },
+        {
+          "pin": "2",
+          "x": 26.0,
+          "y": 50.5,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "SW3",
+      "value": "Tact 6x6mm",
+      "desc": "Kalibrasyon Deseni Butonu (GPIO 24 -> GND)",
+      "cx": 33.0,
+      "cy": 50.5,
+      "nets": [
+        "GND",
+        "SW_CAL"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 30.0,
+          "y": 50.5,
+          "net": "SW_CAL"
+        },
+        {
+          "pin": "2",
+          "x": 36.0,
+          "y": 50.5,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "RL1",
+      "value": "330R",
+      "desc": "D1 akim sinirlama direnci (330 ohm)",
+      "cx": 43.0,
+      "cy": 48.0,
+      "nets": [
+        "LED_ACT_A",
+        "LED_ACT_GPIO"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 41.0,
+          "y": 48.0,
+          "net": "LED_ACT_GPIO"
+        },
+        {
+          "pin": "2",
+          "x": 45.0,
+          "y": 48.0,
+          "net": "LED_ACT_A"
+        }
+      ]
+    },
+    {
+      "ref": "D1",
+      "value": "LED 3mm",
+      "desc": "Aktif/Cizim LED (Yesil, GPIO 25, Uzun bacak=+)",
+      "cx": 43.0,
+      "cy": 52.0,
+      "nets": [
+        "GND",
+        "LED_ACT_A"
+      ],
+      "pins": [
+        {
+          "pin": "A",
+          "x": 44.5,
+          "y": 52.0,
+          "net": "LED_ACT_A"
+        },
+        {
+          "pin": "K",
+          "x": 41.5,
+          "y": 52.0,
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "RL2",
+      "value": "330R",
+      "desc": "D2 akim sinirlama direnci (330 ohm)",
+      "cx": 49.0,
+      "cy": 48.0,
+      "nets": [
+        "LED_RDY_A",
+        "LED_RDY_GPIO"
+      ],
+      "pins": [
+        {
+          "pin": "1",
+          "x": 47.0,
+          "y": 48.0,
+          "net": "LED_RDY_GPIO"
+        },
+        {
+          "pin": "2",
+          "x": 51.0,
+          "y": 48.0,
+          "net": "LED_RDY_A"
+        }
+      ]
+    },
+    {
+      "ref": "D2",
+      "value": "LED 3mm",
+      "desc": "Web/Hazir LED (Mavi, GPIO 26, Uzun bacak=+)",
+      "cx": 49.0,
+      "cy": 52.0,
+      "nets": [
+        "GND",
+        "LED_RDY_A"
+      ],
+      "pins": [
+        {
+          "pin": "A",
+          "x": 50.5,
+          "y": 52.0,
+          "net": "LED_RDY_A"
+        },
+        {
+          "pin": "K",
+          "x": 47.5,
+          "y": 52.0,
+          "net": "GND"
+        }
+      ]
+    }
+  ]
+}
