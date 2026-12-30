@@ -24,11 +24,11 @@ Hayatında hiç **delikli pertinaks (perfboard)** ile çalışmadıysan hiç end
 
 ---
 
-## 3. İlk Kez Lehimleyecekler İçin 4 Altın Kural
+## 3. İlk Kez Lehimleyecekler İçin 4 Altın Kural (%100 Jumper Kablolu)
 
-1. **Bacak Bükerek Yol Yap (Lehim Yığma!):** İki yan yana deliği sadece lehim topağıyla birleştirmeye çalışma — zor tutar ve çirkin olur. Onun yerine direncin alttan çıkan uzun metal bacağını kesmeden yan deliğe doğru düz bük ve bakır halkaya lehimle! (Alt yüz haritasındaki **kalın gümüş çizgiler** bacak bükerek yapılan yerlerdir.)
+1. **Her Bağlantıyı Yalıtımlı Jumper Kabloyla Yap (En Kolay Yöntem!):** Lehim köprüsü veya bacak bükme ile uğraşmana gerek yok — her düğüm arasını kısa **yalıtımlı jumper / zil teli** kesip uçlarını soyarak iki delik arasına lehimle! Yalıtımlı olduğu için teller üst üste geçse bile **asla kısa devre olmaz**! *(3D Simülatörde **Perfboard (3D)** butonuna basıp her bir jumper kablonun nereye gittiğini 360° döndürerek görebilirsin!)*
 2. **Önce Isıt, Sonra Lehim Ver (2–3 Saniye Kuralı):** Havyanın ucunu aynı anda hem bakır halkaya hem eleman bacağına 2 saniye değdir, sonra lehim telini bacağa dokundur. Lehim parlak küçük bir **yanardağ konisi** gibi yayılmalı (mat top gibi duruyorsa "soğuk lehimdir", tekrar ısıt!).
-3. **Kısa'dan Uzun'a Doğru Lehimle:** Önce en alçak elemanları (dirençler) takıp lehimle, sonra butonlar, sonra LED'ler, en son uzun pin header'lar! Böylece kartı masaya ters koyduğunda elemanlar yerinden düşmez.
+3. **Kısadan Uzuna Doğru Lehimle:** Önce en alçak elemanları (dirençler) takıp lehimle, sonra butonlar, sonra LED'ler, en son uzun pin header'lar ve jumper kablolar!
 4. **Gücü Vermeden Önce Multimetre BİP Testi:** Her şey bitince RPi 4'ü takmadan önce multimetreyi **kısa devre (bip/diyot)** moduna alıp `Pin 1 (3.3V)` / `Pin 2 (5V)` ile `GND` arasında bip sesi OLMADIĞINI doğrula!
 
 ---

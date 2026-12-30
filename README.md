@@ -81,10 +81,10 @@ Hazır DAC entegresi, op-amp veya shift register kullanmadan, yalnızca **%1 mav
 | :---: | :---: |
 | ![Perfboard Top](hardware/perfboard_top.png) | ![Perfboard Bottom](hardware/perfboard_bottom.png) |
 
-### 3.2. İlk Kez Lehimleyecekler İçin 4 Altın Kural
-1. **Bacak Bükerek Yol Yap:** İki komşu deliği dev lehim topuyla birleştirmeye çalışma — direncin uzun metal bacağını yan deliğe doğru düz büküp bakır halkaya lehimle (alt yüz haritasındaki **kalın gümüş çizgiler**).
+### 3.2. İlk Kez Lehimleyecekler İçin 4 Altın Kural (%100 Jumper Kablolu)
+1. **Her Bağlantıyı Yalıtımlı Jumper Kabloyla Yap:** Lehim köprüsü veya bacak bükme derdi yok — tüm bağlantıları kısa yalıtımlı jumper kablolarla yap, teller üst üste geçse bile kısa devre olmaz! *(3D Simülatörde **`Perfboard (3D)`** sekmesinden tüm kabloları 360° görebilirsin.)*
 2. **2–3 Saniye Kuralı:** Havyayı hem bakır halkaya hem bacağa 2 sn değdir, sonra lehimi ver; parlak küçük koni gibi olmalı (mat top = soğuk lehim).
-3. **Kısadan Uzuna Sırayla:** Önce dirençler → sonra butonlar & LED'ler (`uzun bacak = +`) → en son pin header'lar ve alt yüzden `J1`!
+3. **Kısadan Uzuna Sırayla:** Önce dirençler → sonra butonlar & LED'ler (`uzun bacak = +`) → en son pin header'lar, alt yüzden `J1` ve jumper kablolar!
 4. **Güç Vermeden Multimetre BİP Testi:** RPi 4'ü takmadan önce `3.3V / 5V` ile `GND` arasında kısa devre (bip) olmadığını mutlaka kontrol et!
 
 ### 3.3. Lehimlemeden Önce: Multimetre ile MSB Direnç Eşleştirme (5 Dakika)
